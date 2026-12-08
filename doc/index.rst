@@ -140,6 +140,4 @@ The topic is not saved: ``rqt_console`` always starts on ``/rosout``.
 * Adding a ``...from time range`` rule while messages are selected fails, with
   ``AttributeError: 'Message' object has no attribute 'time_as_datestamp'``: the rule is not added.
   Unselect the messages first: ``Ctrl`` + click a selected message unselects it.
-* After changing the topic in the settings, the settings show ``/rosout`` again, and choosing ``/rosout`` has no effect: ``rqt_console`` stays on the other topic.
-  Restart ``rqt_console`` to go back to ``/rosout``.
 * Loading a saved file reverses the order of the messages: the file has the newest message first, and it gets the lowest number.

@@ -152,4 +152,4 @@ class Console(Plugin):
         self._subscriber = self._context.node.create_subscription(
             Log, topic, self.queue_message, self._qos
         )
-        self._currenttopic = topic
+        self._topic = topic
