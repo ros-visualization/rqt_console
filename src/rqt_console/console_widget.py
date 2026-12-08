@@ -682,6 +682,14 @@ class ConsoleWidget(QWidget):
                     (len(skipped), '\n- '.join(skipped)))
 
             if messages:
+                # The file has the messages in the order they were displayed, usually
+                # the newest first: number them in the order of their stamps, from the oldest,
+                # as if they had just arrived
+                ids = sorted(msg.id for msg in messages)
+                messages.reverse()
+                messages.sort(key=lambda msg: msg.stamp)
+                for msg, id_ in zip(messages, ids):
+                    msg.id = id_
                 self._model.insert_rows(messages)
 
                 self._handle_pause_clicked()

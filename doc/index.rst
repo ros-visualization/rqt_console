@@ -99,7 +99,8 @@ The rule is applied half a second after the text stops changing.
 
 The buttons at the top left:
 
-* Load: reads messages from a file saved by ``rqt_console``. After loading, ``rqt_console`` is paused, so the loaded messages stay alone.
+* Load: reads messages from a file saved by ``rqt_console``, and numbers them in the order of their stamps, the oldest first.
+  After loading, ``rqt_console`` is paused, so the loaded messages stay alone.
 * Save: writes the displayed messages, the ones that the filters don't hide, to a ``.csv`` file, the newest first.
 * Pause: stops adding new messages. The messages that arrive while paused are lost, not kept for later.
   The button becomes a red circle: click it to resume.
@@ -142,4 +143,3 @@ The topic is not saved: ``rqt_console`` always starts on ``/rosout``.
   Unselect the messages first: ``Ctrl`` + click a selected message unselects it.
 * After changing the topic in the settings, the settings show ``/rosout`` again, and choosing ``/rosout`` has no effect: ``rqt_console`` stays on the other topic.
   Restart ``rqt_console`` to go back to ``/rosout``.
-* Loading a saved file reverses the order of the messages: the file has the newest message first, and it gets the lowest number.
