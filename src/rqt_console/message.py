@@ -98,6 +98,12 @@ class Message(QObject):
 
     stamp = property(_get_stamp, _set_stamp)
 
+    def time_as_datestamp(self):
+        """Get the stamp as '(unix timestamp).(nanoseconds)', like '1796764214.138691768'."""
+        if None in self.__stamp:
+            return None
+        return f'{self.__stamp[0]}.{self.__stamp[1]:09d}'
+
     def get_stamp_for_compare(self):
         return self._stamp_compare
 
