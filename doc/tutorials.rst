@@ -95,6 +95,5 @@ Click the save button, the second one at the top left, and save the messages as 
 
 Click the broom button, at the top right: the list is empty.
 
-Click the load button, the first one at the top left, and open ``turtle_log.csv``: the messages are back,
-but in the reverse order: ``Starting turtlesim`` is now at the top (see :ref:`Known issues`).
+Click the load button, the first one at the top left, and open ``turtle_log.csv``: the messages are back, in the same order.
 ``rqt_console`` is now paused, so that new messages don't mix with the loaded ones: click the red circle to resume.
