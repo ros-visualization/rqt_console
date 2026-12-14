@@ -136,6 +136,4 @@ The topic is not saved: ``rqt_console`` always starts on ``/rosout``.
 6. Known issues
 ---------------
 
-* After changing the topic in the settings, the settings show ``/rosout`` again, and choosing ``/rosout`` has no effect: ``rqt_console`` stays on the other topic.
-  Restart ``rqt_console`` to go back to ``/rosout``.
 * Loading a saved file reverses the order of the messages: the file has the newest message first, and it gets the lowest number.
