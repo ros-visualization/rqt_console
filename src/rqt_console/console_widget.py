@@ -424,13 +424,12 @@ class ConsoleWidget(QWidget):
                 'Bad Column name in ConsoleWidget._process_highlight_exclude_filter()')
 
         if col == 0:
-            unique_messages = set()
-            selected_indexes = self.table_view.selectionModel().selectedIndexes()
-            colcount = len(MessageDataModel.columns) + 1
-            num_selected = len(selected_indexes) // colcount
-            for index in range(num_selected):
-                unique_messages.add(selected_indexes[(index * colcount) + 1].data())
-            unique_messages = list(unique_messages)
+            # A click selects a cell, not the whole row: use the rows of the selected cells,
+            # and the text of their message, in the column 1
+            selected_rows = sorted({
+                index.row() for index in self.table_view.selectionModel().selectedIndexes()})
+            unique_messages = list(dict.fromkeys(
+                self._proxy_model.index(row, 1).data() for row in selected_rows))
             for message in unique_messages:
                 if exclude:
                     filter_index = self._add_exclude_filter(selectiontype.lower())
@@ -535,25 +534,26 @@ class ConsoleWidget(QWidget):
                 clipboard = QApplication.clipboard()
                 clipboard.setText(copytext)
         elif action.text() == self.tr('Selected Message(s)'):
-            if action.parentWidget().title() == self.tr('Highlight'):
+            # The menu of an action added with QMenu.addAction() is its parent
+            if action.parent().title() == self.tr('Highlight'):
                 self._process_highlight_exclude_filter(action.text(), 'Message', False)
-            elif action.parentWidget().title() == self.tr('Exclude'):
+            elif action.parent().title() == self.tr('Exclude'):
                 self._process_highlight_exclude_filter(action.text(), 'Message', True)
             else:
                 raise RuntimeError('Menu format corruption in ConsoleWidget._rightclick_menu()')
         else:
             # This processes the dynamic list entries (severity and node)
             try:
-                roottitle = action.parentWidget().parentWidget().title()
+                roottitle = action.parent().parent().title()
             except Exception:
                 raise RuntimeError('Menu format corruption in ConsoleWidget._rightclick_menu()')
 
             if roottitle == self.tr('Highlight'):
                 self._process_highlight_exclude_filter(
-                    action.text(), action.parentWidget().title(), False)
+                    action.text(), action.parent().title(), False)
             elif roottitle == self.tr('Exclude'):
                 self._process_highlight_exclude_filter(
-                    action.text(), action.parentWidget().title(), True)
+                    action.text(), action.parent().title(), True)
             else:
                 raise RuntimeError(
                     'Unknown Root Action %s selected in ConsoleWidget._rightclick_menu()' %
