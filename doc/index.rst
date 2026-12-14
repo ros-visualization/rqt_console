@@ -58,8 +58,8 @@ Right click a message for more actions:
 
 * ``Copy Selected`` copies the selected messages as text, like the ``Message Viewer`` shows them.
 * ``Browse Selected`` opens the selected messages in a ``Message Viewer``.
-* ``Exclude`` and ``Highlight`` should add a filter for the severity, the node or the text of the selected messages:
-  today they fail (see :ref:`Known issues`). Add the filters with the ``+`` buttons instead.
+* ``Exclude`` and ``Highlight`` add a rule to hide or highlight the messages with a severity, from a node,
+  or with the same text as the selected messages (``Selected Message(s)``).
 
 3. Filtering
 ------------
@@ -76,7 +76,8 @@ The ``+`` button next to each list adds a rule:
 * ``...with severities``: the severity is one of the selected ones. Click a severity to select it, and click it again to unselect it.
 * ``...from node``: the node is one of the selected ones. The list has the nodes of the messages received so far.
 * ``...from time range``: the stamp is between the start and end time. Uncheck the end time to match all the messages after the start time.
-  A new rule starts and ends at the current time: it matches nothing until the times are changed.
+  With messages selected, a new rule starts at the oldest selected message, and ends at the newest one.
+  Without a selection, it starts and ends at the current time: it matches nothing until the times are changed.
 * ``...from location``: the location contains this text.
 * ``Custom``: a text, severities and nodes together: a message must match all of the ones that are set.
 
@@ -135,11 +136,6 @@ The topic is not saved: ``rqt_console`` always starts on ``/rosout``.
 6. Known issues
 ---------------
 
-* The ``Exclude`` and ``Highlight`` actions of the right click menu do nothing,
-  and print ``AttributeError: 'QAction' object has no attribute 'parentWidget'`` in the terminal.
-* Adding a ``...from time range`` rule while messages are selected fails, with
-  ``AttributeError: 'Message' object has no attribute 'time_as_datestamp'``: the rule is not added.
-  Unselect the messages first: ``Ctrl`` + click a selected message unselects it.
 * After changing the topic in the settings, the settings show ``/rosout`` again, and choosing ``/rosout`` has no effect: ``rqt_console`` stays on the other topic.
   Restart ``rqt_console`` to go back to ``/rosout``.
 * Loading a saved file reverses the order of the messages: the file has the newest message first, and it gets the lowest number.
