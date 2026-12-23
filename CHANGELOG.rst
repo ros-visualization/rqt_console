@@ -2,8 +2,8 @@
 Changelog for package rqt_console
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.4 (2026-12-23)
+------------------
 * Keep the order of the messages of a loaded file (`#66 <https://github.com/ros-visualization/rqt_console/issues/66>`_)
   Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
 * Remember the topic chosen in the settings (`#65 <https://github.com/ros-visualization/rqt_console/issues/65>`_)

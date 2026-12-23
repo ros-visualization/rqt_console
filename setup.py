@@ -4,7 +4,7 @@ package_name = 'rqt_console'
 
 setup(
     name=package_name,
-    version='3.0.3',
+    version='3.0.4',
     packages=[package_name, package_name + '.filters'],
     package_dir={'': 'src'},
     data_files=[
