@@ -2,6 +2,19 @@
 Changelog for package rqt_console
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Keep the order of the messages of a loaded file (`#66 <https://github.com/ros-visualization/rqt_console/issues/66>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Remember the topic chosen in the settings (`#65 <https://github.com/ros-visualization/rqt_console/issues/65>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Fix adding filters from the selected messages (`#64 <https://github.com/ros-visualization/rqt_console/issues/64>`_)
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Add rosdoc2 documentation (`#63 <https://github.com/ros-visualization/rqt_console/issues/63>`_)
+  Usage guide, tutorial with turtlesim, screenshots, and the known issues.
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero
+
 3.0.3 (2026-10-22)
 ------------------
 * Added missing depencencies to package.xml (`#62 <https://github.com/ros-visualization/rqt_console/issues/62>`_)
